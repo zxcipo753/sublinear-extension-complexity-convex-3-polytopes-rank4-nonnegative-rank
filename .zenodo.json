@@ -1,0 +1,42 @@
+{
+  "title": "Explicit sublinear extension complexity for convex 3-polytopes and nonnegative rank for rank-four matrices",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2027-01-01",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "For every convex three-dimensional polytope P with V vertices and F facets, we prove xc(P) ≤ 2500 min(V,F)^(1 − 2^(-741)). For every nonnegative real m by n matrix M of ordinary rank at most four, we prove rank₊(M) ≤ 2500 min(m,n)^(1 − 2^(-741)). We represent rows by points in space and columns by affine functions. A sample of the points lies in separated tetrahedra. The supporting planes of its convex hull determine a planar graph on the tetrahedra. On an independent set, each plane meets at most one tetrahedron. This allows several columns to share a single nonnegative factor, provided that their relative scales satisfy a system of inequalities. We find large feasible subsystems by recording linear dependences among five vectors and comparing intervals of scales in an ordered subsequence. A four-dimensional volume estimate gives the stated exponents without Ramsey theory. A finer comparison improves the saving to 2^(-309). We also give explicit rational perturbations of the integer moment curve with extension complexity at least √(12n) − 4 on n vertices. In contrast, the positive support of every matrix in the second inequality admits a cover by O(log(2 + min(m,n))) rectangles.",
+  "keywords": [
+    "extension complexity",
+    "nonnegative rank",
+    "convex 3-polytopes",
+    "slack matrices",
+    "rectangle covers"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/sublinear-extension-complexity-convex-3-polytopes-rank4-nonnegative-rank",
+      "relation": "isPartOf",
+      "scheme": "url"
+    }
+  ],
+  "notes": "The manuscript is licensed under CC BY 4.0. The accompanying verification code is licensed under the MIT License."
+}

@@ -1,0 +1,1972 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\xc}{xc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rk}{\rank_{+}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cC}{\mathcal C}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\title{Explicit sublinear extension complexity for convex 3-polytopes and nonnegative rank for rank-four matrices}
+\author{Qian Peng\thanks{Email: \texttt{qianpeng@student.unimelb.edu.au}.}
+\and Peiwei Wu}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\[
+ \operatorname{xc}(P)\le 2500\min(V,F)^{1-2^{-741}},
+ \qquad
+ \operatorname{rank}_+(M)\le 2500\min(m,n)^{1-2^{-741}}.
+\]
+The first inequality holds for every convex three-dimensional polytope
+with \(V\) vertices and \(F\) facets. The second holds for every
+nonnegative real \(m\times n\) matrix of ordinary rank at most four.
+We represent rows by points in space and columns by affine functions.
+A sample of the points lies in separated tetrahedra. The supporting
+planes of its convex hull determine a planar graph on the tetrahedra.
+On an independent set, each plane meets at most one tetrahedron.
+This allows several columns to share a single nonnegative factor,
+provided that their relative scales satisfy a system of inequalities.
+We find large feasible subsystems by recording linear dependences
+among five vectors and comparing intervals of scales in an ordered
+subsequence. A four-dimensional volume estimate gives the stated
+exponents without Ramsey theory. A finer comparison improves the saving
+to \(2^{-309}\). We also give explicit rational perturbations of the
+integer moment curve with extension complexity at least \(\sqrt{12n}-4\)
+on \(n\) vertices. In contrast, the positive support of every matrix
+in the second inequality admits a cover by \(O(\log(2+\min(m,n)))\)
+rectangles.
+\end{abstract}
+
+\section{The geometric problem and the selection of patches}
+\label{sec:geometry}
+
+Imagine a small cluster of points inside a tetrahedron. To reproduce
+the values of an affine function on the cluster, one needs just its
+four values at the corners. This gives a nonnegative factorization
+whenever the four values are nonnegative. The difficulty is easy to
+see geometrically. A plane can support the cluster and still cut off
+a corner of its enclosing tetrahedron. We shall first pay for these
+exceptional functions, sharing the expense over many clusters. The
+four corner values then suffice for the remainder.
+
+\subsection*{Results and context}
+
+For a real nonnegative matrix \(M\), its \emph{nonnegative rank}
+\(\rk(M)\) is the least \(k\) such that
+\(M=\sum_{\nu=1}^k u_\nu v_\nu^{\mathsf T}\) with both vectors in
+each term nonnegative. We allow the empty sum. The \emph{extension
+complexity} \(\xc(P)\) is the minimum number of facets of a polytope
+that maps affinely onto \(P\). Facets are counted in the affine hull.
+Write \(V(P)\) and \(F(P)\) for the numbers of vertices and facets,
+respectively.
+
+\begin{theorem}\label{th:main}
+Put \(\eps=2^{-741}\) and \(C=2500\). For every convex \(3\)-polytope
+\(P\) and every real nonnegative \(m\times n\) matrix \(M\) of
+ordinary rank at most four,
+\begin{align}
+ \xc(P)&\le C\min\{V(P),F(P)\}^{1-\eps}, \label{eq:xc}\\
+ \rk(M)&\le C\min\{m,n\}^{1-\eps}. \label{eq:nn}
+\end{align}
+Both assertions also hold with \(\eps=2^{-309}\).
+\end{theorem}
+
+Writing one summand per row or column gives a linear bound
+immediately. Even a very small fixed saving in the exponent excludes
+linear growth. The improvement takes effect only for very large
+inputs. For example, when the smaller matrix dimension is \(N\),
+the first exponent gives a bound below \(N\) only if
+\(N^{2^{-741}}>2500\).
+
+Yannakakis's factorization theorem \cite{Yan} relates the number of
+inequalities in an extension to the nonnegative rank of a slack
+matrix. We prove the implication we use in Section~\ref{sec:extensions}.
+Our extensions are polyhedral throughout. Positive semidefinite
+factorization, studied for instance by Shitov \cite{Shi17}, involves
+a different cone and a different size parameter.
+The exponential lower bounds for combinatorial polytopes of
+Fiorini, Massar, Pokutta, Tiwary and de Wolf \cite{FMP}
+and for the matching polytope of Rothvo\ss{} \cite{Roth}
+concern growing dimension. For fixed dimension, parameter counting
+already imposes a square-root obstruction. The generic polygon
+argument of Fiorini, Rothvo\ss{} and Tiwary \cite{FRT} and the
+dimension-sensitive analysis of Padrol \cite{Pad} motivate the
+explicit construction in Section~\ref{sec:lower}.
+
+Shitov obtained a constant-factor improvement on the trivial
+nonnegative rank bound in rank three \cite{Shi14} and a sublinear
+bound for polygons \cite{ShiPoly}. The cyclic order of a polygon
+helps organize the columns to be treated together. In three dimensions
+even the order of the facets around one vertex gives little information
+about the order around another. We retain the idea of scaling several
+columns to share a factor and deleting precisely the rows already
+represented. Two separate arguments replace the planar order.
+First, the signs of determinants give a single planar graph recording
+which clusters a supporting plane can meet together. Second, linear
+dependence imposes an order on a much smaller list of point--function
+pairs. The order is needed only to find two large sublists that can
+be combined. This yields an unconditional, Ramsey-free power bound
+with an explicit exponent for both unrestricted classes in
+Theorem~\ref{th:main}. No polygon estimate enters the proof.
+
+Sections~\ref{sec:prices}--\ref{sec:split} establish the scaling
+inequalities. Section~\ref{sec:deletion} uses them in the
+factorization. Readers interested in the geometric reduction can
+pass from the price theorem in Section~\ref{sec:prices} directly to
+Section~\ref{sec:deletion}. Sections~\ref{sec:lower} and
+\ref{sec:support} compare numerical and support lower bounds.
+Appendix~\ref{sec:fine} proves the stronger exponent by replacing
+the volume estimate with a determinant estimate.
+
+\subsection{Products with prescribed signs}\label{sub:selection}
+
+We use a quantitative selection argument twice. The first application
+places points in tetrahedra. The second replaces a configuration of
+ten objects by ten large lists, with the same inequalities for every
+choice from the lists. Throughout, \(\log\) is the natural logarithm.
+The open part of a simplex means its relative interior, including the
+point itself in dimension zero. A test \emph{crosses} a simplex if it
+takes both strict signs there.
+
+\begin{lemma}\label{lem:cut}
+Let \(1\le d\le17\) and \(0<\delta\le1\). Given a finite probability
+distribution on affine tests on \(\R^d\), any finite list of points
+is covered by the open parts of at most
+\[
+ L(d,\delta)=\left(\frac{2^{14}}{\delta}\right)^{2d(d+1)}
+\]
+simplices, each crossed by tests of probability at most \(\delta\).
+A test that does not cross has constant sign, possibly zero, on the
+open part.
+\end{lemma}
+
+\begin{proof}
+Enclose the points in a full-dimensional box. Draw
+\(s=\lceil 2^{20}/\delta^2\rceil\) independent tests. Use the zero
+hyperplanes of the nonconstant draws and the \(2d\) box walls. A
+candidate simplex has between one and \(d+1\) corners, each given by
+\(d\) planes with independent normals. With \(r=d(d+1)\), the number
+of descriptions by plane indices is at most
+\[
+ (d+1)(s+2d)^r
+ \le (d+1)(2^{21}/\delta^2)^r
+ \le L(d,\delta).
+\]
+Indeed \(2^{20}+1+2d\le 2^{21}\) and \(d+1\le 2^{7r}\).
+Invalid descriptions can be ignored.
+
+For a fixed description expose only the at most \(r\) sample indices
+occurring in it. Conditional on them, the simplex is fixed if it
+exists. If its crossing probability is greater than \(\delta\), the
+chance that all unexposed samples miss it is at most
+\((1-\delta)^{s-r}\le\exp(-\delta(s-r))\). Thus the probability of
+any such simplex missed by the entire sample is less than one, since
+\[
+ \log L(d,\delta)\le612(14+1/\delta)
+ <2^{19}/\delta\le \delta(s-r).
+\]
+Fix a sample for which no such failure occurs.
+
+For each point intersect the box with a closed halfspace of each
+sample plane containing the point, choosing either side at equality.
+In this bounded intersection, every point is a convex combination of
+points with \(d\) independent tight normals. Indeed, if the active
+normals do not span, move along a nonzero vector orthogonal to all
+of them. The finitely many strict inequalities allow a small movement
+in both directions. At each endpoint of the resulting bounded segment
+a new normal is tight and is nonorthogonal to the direction. The
+active rank increases. Resolving the point into the two endpoints and
+iterating proves the assertion in at most \(d\) levels.
+
+Delete zero weights in the combination. If the support is affinely
+dependent, add a multiple of a nonzero affine dependence to the
+weights. Their sum and the represented point stay fixed. The
+dependence has both signs, so one can reach a first zero weight while
+keeping all weights nonnegative. Repeating gives affinely independent
+support with positive weights. Its simplex is among the descriptions,
+contains the original point in its open part, and is crossed by none
+of the sample tests. The chosen sample therefore gives the required
+bound. Finally an affine test of one weak sign on a simplex has that
+strict sign throughout its open part unless all its corner values
+vanish, by positive barycentric interpolation.
+\end{proof}
+
+\begin{lemma}\label{lem:product}
+Let \(p\) independent variables be drawn uniformly from finite nonempty
+lists in \(\R^d\), \(1\le d\le17\), with repetitions allowed.
+Suppose a Boolean condition on the signs of \(b\ge1\) separately
+affine tests has probability at least \(\alpha>0\). Each test uses at
+most \(k\ge1\) variables. Set
+\[
+ \delta=\frac{\alpha}{4pb(d+1)^{k-1}},\qquad
+ \eta=\frac{\alpha}{4pL(d,\delta)}.
+\]
+There is one open simplex per list containing at least a fraction
+\(\eta\) of its entries such that the condition holds on the whole
+product of the open simplices.
+\end{lemma}
+
+\begin{proof}
+For a test on a product of open simplices the value is a sum of its
+corner values with positive weights, obtained by multiplying the
+barycentric weights of the participating variables. Its sign is
+constantly positive exactly when all corner values are nonnegative
+and at least one is positive. Necessity follows by taking limits to
+the corners and excluding the identically zero case. Negation gives
+the negative criterion, and the zero criterion is that all corner
+values vanish.
+
+Replace the variables in order. After \(j\) replacements let \(E_j\)
+be the event on the remaining variables that each sign is constant
+on the chosen product and that the condition holds there. Initially
+\(\Pr(E_0)\ge\alpha\). For the next variable \(x\) and each draw of
+the later variables \(y\), substitute all combinations of earlier
+corners into tests involving \(x\). Pad the resulting list with zero
+tests to length \(B=b(d+1)^{k-1}\). Draw \(y\) and then a uniform
+entry of this list to define the distribution in Lemma~\ref{lem:cut}.
+
+On each covering part \(U\), the probability over \(y\) that any of
+the \(B\) tests crosses is at most \(B\delta=\alpha/(4p)\), by
+bounding the expected number crossing. Otherwise the corner criterion
+makes \(E_j(x,y)\) independent of \(x\in U\). When \(E_j\) then holds,
+the signs on the earlier product are also the same for every \(x\)
+in \(U\), as the pattern of corner signs is fixed. Thus the event
+required for \(E_{j+1}\) with this choice of \(U\) holds.
+
+Assign each entry of the current list to one covering part containing
+it. Let \(w_U\) denote its assigned fraction. Parts with \(w_U<\eta\)
+have total mass at most \(L(d,\delta)\eta=\alpha/(4p)\). For each
+retained part the probability of \(E_{j+1}\) is at least the
+conditional probability of \(E_j\) given assignment to that part,
+minus \(B\delta\), since assignment is independent of \(y\).
+Consequently the sum of these latter lower bounds weighted by the
+retained \(w_U\) is at least \(\Pr(E_j)-\alpha/(2p)\).
+The weights sum to at most one and this lower bound stays positive,
+so some retained part achieves at least that probability.
+After \(p\) steps the event on the empty tuple has probability at
+least \(\alpha/2>0\), hence holds.
+\end{proof}
+
+\subsection{Separated tetrahedra and a common planar graph}
+
+A list in \(\R^3\) is in general position if every four entries are
+affinely independent. We call a chosen group of points together with
+its enclosing tetrahedron a \emph{patch}.
+
+\begin{lemma}\label{lem:patches}
+For \(N\ge 2^{12800}\) points in general position, put
+\(q=\lfloor N^{1/128}\rfloor\). There are \(q\) pairwise disjoint
+closed solid tetrahedra, each containing at least \(q\) points in its
+interior, such that no affine plane meets four of them.
+\end{lemma}
+
+\begin{proof}
+Draw \(q\) times independently from the points. Require nonvanishing
+of every determinant of four rows \((1,x)\). By general position the
+probability is at least
+\(1-\binom q2/N\ge1/2\), since only collisions can spoil the event.
+Lemma~\ref{lem:product} applies with \(d=3\), \(p=q\), \(k=4\),
+\(b=\binom q4\le q^4\), \(\alpha=1/2\). The determinants are
+separately affine. We have
+\[
+ \delta\ge(512q^5)^{-1},\qquad
+ L(3,\delta)\le (2^{23}q^5)^{24}=2^{552}q^{120}.
+\]
+Each open part contains at least \(N/(8qL(3,\delta))\ge q\) points,
+since \(N\ge q^{128}\) and \(q^6\ge2^{600}>2^{555}\).
+In particular each simplex is full dimensional. Choose \(q\) of its
+interior points and shrink about its barycenter by a factor just below
+one. The closed shrunken simplex lies in the original open part, and
+the finitely many chosen points stay in its interior by strict
+positivity of their barycentric coordinates.
+
+A plane meeting four closed tetrahedra would give four coplanar
+representatives, contrary to the determinant condition. A common
+point of two tetrahedra, together with any representatives from two
+others, lies on some plane. Thus the tetrahedra are disjoint.
+\end{proof}
+
+We record the elementary facts about hulls used below. A facet slack
+is a nonzero affine function zero on the facet and nonnegative on
+the hull. A positive scalar multiple is equally suitable.
+
+\begin{lemma}\label{lem:slacks}
+Let \(X\) be a finite affinely spanning set in \(\R^d\), \(d\ge1\).
+Every affine function nonnegative on \(X\) is a nonnegative linear
+combination of one chosen slack per facet of \(\conv X\). The facet
+inequalities cut out \(\conv X\).
+\end{lemma}
+
+\begin{proof}
+The zero function is the empty combination. For a nonzero function
+\(f\) let \(Z\) consist of its zeros in \(X\), with the convention
+\(\aff\varnothing=\varnothing\). If \(Z\) has affine
+dimension \(d-1\), then its convex hull is a facet and \(f\) is a
+positive multiple of the chosen slack. Otherwise the space of affine
+functions vanishing on \(Z\) has dimension at least two, also when
+\(Z\) is empty. Choose \(g\) in this space independent of \(f\).
+The ratios \(g/f\) on \(X\setminus Z\) cannot be constant, since
+evaluation on \(X\) is injective. Subtract a multiple of \(f\) from
+\(g\) so these ratios take both signs. The interval of \(t\) for
+which \(f+tg\ge0\) on \(X\) has finite endpoints \(t_-<0<t_+\).
+Each endpoint gives a nonzero function with an additional zero
+outside \(\aff Z\), since \(f\) vanishes on that span. Writing
+\(f\) as the convex combination of the two endpoint functions with
+weights \(t_+/(t_+-t_-)\) and \(-t_-/(t_+-t_-)\) increases the
+dimension of the zero set in each branch. Iteration proves the claim.
+
+For \(y\notin\conv X\) let \(x_0\) be a nearest hull point. Minimizing
+squared distance on every segment from \(x_0\) to a hull point \(x\)
+gives \((x_0-y)\cdot(x-x_0)\ge0\). This affine function of \(x\)
+is negative at \(y\), so some facet slack is negative there as well.
+\end{proof}
+
+\begin{lemma}\label{lem:planar}
+The hull of \(s\ge4\) points in general position in \(\R^3\) has at
+most \(2s-4\) supporting triangles and \(3s-6\) edges. If a supporting
+plane contains two of the points, they form an edge. More generally
+a three-dimensional hull with \(v\) vertices has at most \(2v-4\)
+facets.
+\end{lemma}
+
+\begin{proof}
+A facet in general position is a triangle. A supporting slack zero
+on a pair is, by Lemma~\ref{lem:slacks}, a combination with at least
+one positive coefficient. Every facet with a positive coefficient
+contains the pair. The segment is a side of that triangle and hence
+an edge of the hull. Indeed, a supporting function of the side in
+the triangle can be extended affinely and made positive at all points
+off the triangle by adding a sufficiently large multiple of its slack.
+
+Here is a count that also treats polygonal facets. Triangulate each
+facet without new vertices. Choose a facet \(G\) with \(r\) vertices
+and project the other facets to its plane from a point just outside
+\(G\) near its barycenter. The viewpoint can be chosen strictly in
+all other facet halfspaces, because their slacks are positive at the
+barycenter. Vertices off \(G\) project inside \(G\) by continuity as
+the viewpoint tends to that barycenter. Vertices of \(G\) stay fixed.
+Projection maps segments to segments since all vertices are on the
+far side of the plane through the viewpoint parallel to \(G\).
+Each other facet maps nondegenerately, since its plane misses the
+viewpoint. The projected triangles have disjoint interiors. A ray
+hitting the relative interior of a different facet exits its closed
+halfspace immediately thereafter and cannot hit another hull point
+farther along the ray. On a single facet projection is injective.
+
+The projected angles at the at most \(v-r\) interior vertices sum
+to at most \(2\pi(v-r)\). At the corners of \(G\) they sum to at most
+\((r-2)\pi\). Thus there are at most \(2(v-r)+r-2\) projected
+triangles. The triangulation of \(G\) adds \(r-2\), giving at most
+\(2v-4\) triangles in total and hence the general facet bound.
+
+In general position, every side of a supporting triangle belongs to
+a second supporting triangle. Starting with the triangle slack, add
+a positive multiple of an affine function zero on the side, positive
+at the third vertex and negative at one point off the triangle.
+Such values can be prescribed on these four affinely independent
+points. At the first new zero we obtain another supporting triangle
+through the side. Every edge is a side of some facet, since a relative
+interior point of the edge satisfies a tight facet inequality which
+then vanishes along the whole edge. Counting triangle sides now gives
+at most \(3(2s-4)/2=3s-6\) edges.
+\end{proof}
+
+Choose exactly \(q\) sample points per tetrahedron from
+Lemma~\ref{lem:patches}. A supporting triangle of the combined sample
+hull will index a column. Call the column \emph{local} to a patch
+if the zero plane of its slack meets the closed tetrahedron, even
+if that plane misses the sample points of the patch. In the
+\emph{contact graph} join two patches when some column is local to
+both.
+
+\begin{lemma}\label{lem:contact}
+For any fixed choice of one representative per tetrahedron, every
+contact edge is an edge of the hull of the representatives. Interior
+representatives may be treated as isolated points. The contact graph
+is planar and has a six-coloring.
+\end{lemma}
+
+\begin{proof}
+For a contact pair, temporarily choose representatives on the
+witnessing plane in the two tetrahedra and choose actual sample points
+in all others. This plane supports the transversal, as its slack
+vanishes on the pair and is nonnegative at the remaining representatives.
+There are at least four representatives, and the condition on planes
+puts them in general position. Lemma~\ref{lem:planar} supplies a
+supporting triangle containing the pair.
+
+Move all representatives along segments to their fixed choices.
+Every ordered four-point determinant varies continuously and stays
+nonzero, so its sign is unchanged. These signs form the chirotope of
+the realized oriented matroid. In particular the signs testing every
+other representative against the chosen triangle stay the same.
+The triangle remains supporting, and the pair remains an edge. This
+proves the claim for all pairs in the same drawing. The hull graph
+draws on a sphere by radial projection from an interior point, since
+each ray meets the boundary exactly once. Removing a point of a face
+and projecting the sphere to a plane gives a planar drawing.
+
+On any induced list of \(s\ge4\) patches, the same witnessing planes
+and the same argument give at most \(3s-6\) edges. Thus its average
+degree is less than six. Lists of at most three patches already have
+maximum degree at most two. Repeatedly delete a vertex of degree at
+most five and color in reverse order, choosing a color absent from
+its at most five already colored neighbors. One of the six color
+classes contains at least a sixth of the patches, also on any
+induced list.
+\end{proof}
+
+\section{Prices for sharing one factor}\label{sec:prices}
+
+Consider a column \(f_i\) local to patch \(i\). If we put
+\(f_i(x)/\lambda_i\) on its sample rows and \(\lambda_i\) in its
+column, their outer product is exact on the local block. Putting
+a second column \(f_j\) into this same factor also subtracts
+\(\lambda_j f_i(x)/\lambda_i\) from \(f_j(x)\) in patch \(i\).
+We need the difference to be nonnegative even at the four corners,
+where it will be used for interpolation.
+
+\begin{definition}\label{def:prices}
+An object \(i\) consists of a closed solid tetrahedron \(T_i\) with
+corner set \(\cC_i\), an affine function \(f_i\) positive somewhere
+on \(T_i\), and a point \(z_i\in T_i\) with \(f_i(z_i)=0\).
+A list is admissible if no plane meets four of the tetrahedra and
+\(f_j>0\) on \(T_i\) whenever \(i\ne j\). Its \emph{prices} are
+numbers \(\lambda_i>0\) satisfying
+\begin{equation}\label{eq:prices}
+ \lambda_j f_i(x)\le\lambda_i f_j(x)
+ \qquad (i\ne j,\ x\in\cC_i).
+\end{equation}
+We call a list priced if such numbers exist. The sign of \(f_i\) at
+its own corners is unrestricted.
+\end{definition}
+
+\begin{theorem}[Price theorem]\label{th:price}
+Let \(\beta=2^{-734}\). Every admissible list of length \(n\ge1\)
+has a priced sublist of size at least \(n^\beta/2\). Every such list
+of length at most \(q\), \(q\ge1\), can be partitioned into at most
+\(4q^{1-\beta}\) priced sublists.
+\end{theorem}
+
+The proof occupies Sections~\ref{sec:forest}--\ref{sec:split}.
+First we give the criterion that makes a recursive proof possible.
+
+\begin{lemma}\label{lem:cycle}
+Put \(c_{ii}=1\) and, for \(i\ne j\), set
+\[
+ c_{ij}=\min_{\substack{x\in\cC_i\\ f_i(x)>0}}
+                 \frac{f_j(x)}{f_i(x)}.
+\]
+A list is priced if and only if every directed cycle has product of
+costs at least one.
+\end{lemma}
+
+\begin{proof}
+The minimum is over a nonempty finite set by affine interpolation,
+and all its terms are positive. At a corner with \(f_i(x)\le0\),
+\eqref{eq:prices} holds automatically. The other inequalities amount
+to \(\lambda_j\le c_{ij}\lambda_i\), so multiplication proves
+necessity. Conversely add a source with arrows of cost one to all
+vertices. Removing a cycle never increases a path product. Thus the
+minimum product from the source to each \(i\) is attained on one of
+finitely many simple paths and is positive. Calling it \(\lambda_i\)
+and appending any arrow \(i\to j\) gives the required inequalities.
+\end{proof}
+
+\begin{lemma}[Joining two lists]\label{lem:join}
+Let \(A,B\) be disjoint sublists of an admissible list. Suppose that
+for \(i,u\in A\), \(j,v\in B\), \(x\in\cC_i\), \(y\in\cC_j\),
+\begin{equation}\label{eq:join}
+ f_u(x)f_v(y)\le f_v(x)f_u(y)
+ \quad\text{whenever } f_u(x)>0\text{ and } f_v(y)>0 .
+\end{equation}
+The union of any priced sublist of \(A\) and any priced sublist of
+\(B\) is priced.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:cycle} it suffices to bound the product on each
+simple cycle in the union. A closed walk with repeated vertices
+splits into shorter cycles with the same total product. Use induction
+on length, the single-side cycles and loops being immediate. A mixed
+simple cycle has arrows \(i\to v\) and \(j\to u\) crossing in opposite
+directions. Choose minimizing corners \(x,y\) for them. Then
+\(f_i(x),f_j(y)>0\). Also \(f_u(x)>0\), either by cross positivity
+or because \(u=i\), and likewise \(f_v(y)>0\). Hence
+\[
+ c_{iu}c_{jv}
+ \le\frac{f_u(x)f_v(y)}{f_i(x)f_j(y)}
+ \le\frac{f_v(x)f_u(y)}{f_i(x)f_j(y)}
+ =c_{iv}c_{ju}.
+\]
+The first bound includes loops, with ratio one. Replacing the two
+arrows by \(i\to u\) and \(j\to v\) closes the paths from \(u\)
+to \(i\) and from \(v\) to \(j\) separately. These two cycles are
+shorter, even when a path has length zero. Both products are at
+least one, so the original product is as well. This works regardless
+of the number of crossings.
+\end{proof}
+
+\begin{example}[Why pairs are insufficient]\label{ex:cycle}
+Work in the affine hyperplane of \(\R^4\) with coordinate sum one.
+With \(e_i\) the coordinate vectors, take \(z_i=e_i\) and let \(T_i\)
+have corners \((9e_i+e_j)/10\) for \(1\le j\le4\). These are solid
+tetrahedra in that hyperplane. Prescribe the affine functions by
+\[
+ \bigl(f_j(e_i)\bigr)_{i,j=1}^4=
+ \begin{pmatrix}
+ 0&1&36&36\\
+ 36&0&1&36\\
+ 1&36&0&36\\
+ 36&36&36&0
+ \end{pmatrix}.
+\]
+Any transversal has a matrix of rows with diagonal at least \(9/10\)
+and off-diagonal row sum at most \(1/10\). A kernel vector with a
+coordinate of maximum absolute value would therefore be zero. The
+rows are independent, so no plane in the affine hyperplane meets all
+four tetrahedra. Cross evaluations are strictly positive and each
+own function is positive at a corner.
+
+For \(1\to2\), the numerator is at least \(9/10\) and the denominator
+at most \(36/10\). Both bounds are attained at \((9e_1+e_2)/10\).
+Cyclically \(c_{12}=c_{23}=c_{31}=1/4\). Each reverse cost and each
+cost to or from vertex four is at least
+\((9\cdot36/10)/(36/10)=9\). Every pair is priced, but one
+three-cycle has product \(1/64\). This obstructs the proposed sharing
+of a factor. It gives no lower bound on unrestricted factorizations.
+\end{example}
+
+\section{Ordering the objects by linear dependence}\label{sec:forest}
+
+Our first objective is an ordered sequence in which a fixed earlier
+point has comparable evaluations under all later functions after a
+common normalization. We also need the dual comparison with the
+roles of points and functions interchanged. The two normalizations
+will be supplied by two objects outside the sequence.
+
+\subsection{Five probes and a forest of depth four}
+
+At a given time a probe is a vector in \(\R^4\). The available tests
+are linear functionals strictly positive on the active probes. We
+keep a nonempty pool of future tests, shrinking it during the
+procedure. In the application, a probe is either \((1,z_i)\), tested
+by undrawn functions, or the coefficient vector of \(f_i\), tested
+at undrawn points.
+
+\begin{lemma}\label{lem:five}
+For five probes and a finite nonempty pool, two probes can be chosen
+so that on a subpool of at least \(1/20\) of the tests the ratio of
+their evaluations varies by a factor at most \(K=4\). Either order
+of the two probes works on that subpool.
+\end{lemma}
+
+\begin{proof}
+Fix a nonzero linear dependence with coefficients \(c_i\) on the
+five vectors. For a test with values \(v_i>0\), the sum
+\(\sum_i c_i v_i\) vanishes. The largest of the five numbers
+\(\lvert c_i\rvert v_i\) is positive and at most the sum of the
+other four. Thus the second largest is positive and the ratio of
+the largest to the second largest is in \([1,4]\). Break ties by
+arrival order. Among the twenty possible ordered pairs of indices
+one occurs at least a twentieth of the time. On this class dividing
+out the fixed ratio of absolute coefficients leaves the quotient of
+maximum to minimum unchanged. Taking reciprocals also preserves that
+quotient.
+\end{proof}
+
+Process a stream of distinct arrivals, maintaining at most four
+active probes after each step. When an arrival brings the number to
+five, apply Lemma~\ref{lem:five} and retain its subpool. Keep the
+older member of the pair, attach the newer as its child and retire
+that child. This comparison is valid for all future tests retained
+from that pool. Retired probes never return to this stream.
+
+The retirement times determine which children a parent outputs.
+Output the first child when it retires. Thereafter output a child
+at retirement only if its \emph{arrival} was strictly later than the
+time of the preceding output of this parent. Record every child in
+the forest, including the ones skipped. The distinction between
+arrival and retirement ensures that later outputs were still
+available as tests at the time of the earlier comparison.
+
+\begin{lemma}\label{lem:depth}
+For an integer \(h\ge4\), a stream of at least \(128h^4\) arrivals
+has a parent with at least \(h\) outputs.
+\end{lemma}
+
+\begin{proof}
+Parents arrive earlier and retire later than their attached
+children, with the final active probes as roots. Thus there are at
+most four roots and no cycles. Every ancestor of a vertex was
+present at its arrival, since all its ancestors had arrived and
+none could have retired yet. The five available places bound the
+depth by four, with roots at depth zero.
+
+For a parent of depth \(j\), group each output child with the
+subsequent skipped children up to the next output or termination.
+A skipped child in this group had already arrived when the output
+was made, and retired later, so it was present at that comparison.
+The parent and its \(j\) ancestors occupied \(j+1\) places. The
+group therefore has size at most \(4-j\), counting the output child.
+If each parent had fewer than \(h\) outputs, its number of children
+would be at most \((4-j)h\). Summing the bounds at successive depths
+would give at most
+\[
+ 4(1+4h+12h^2+24h^3+24h^4)<128h^4
+\]
+vertices. After division by \(h^4\) the left side decreases with
+\(h\) and is already less than \(128\) at \(h=4\). This contradicts
+the number of arrivals.
+\end{proof}
+
+\subsection{Two comparisons on one pool}
+
+Use the constants
+\begin{equation}\label{eq:constants}
+ t=2^{42},\qquad H=2^{716},\qquad M_0=2^{10H},\qquad K=4.
+\end{equation}
+In what follows, the order of the selected objects is the output
+order. It need not agree with the original indexing of the list.
+
+\begin{lemma}\label{lem:order}
+From \(M_0\) admissible objects one can choose distinct anchors \(e,d\)
+and an ordered list of \(t\) other distinct objects such that for
+each \(i\) in the list and any \(j,k\) later than \(i\), both
+\begin{equation}\label{eq:ratios}
+ \frac{f_j(z_i)/f_j(z_e)}{f_k(z_i)/f_k(z_e)}
+ \quad\text{and}\quad
+ \frac{f_i(z_j)/f_d(z_j)}{f_i(z_k)/f_d(z_k)}
+ \quad\text{belong to }[1/K,K].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take \(H\) successive raw draws from a common pool, removing each
+object when drawn. Feed their point vectors to the first stream.
+For each parent \(e\) in that stream, feed its output children at
+their output times to a separate second stream of function vectors.
+At both stages the tests are indexed by the still undrawn objects
+of the same pool. All tested values are strictly positive by
+admissibility, since no active probe is undrawn.
+
+At a raw draw there is at most one comparison in the first stream,
+hence at most one new arrival and one comparison among all second
+streams. If \(s\ge2\) objects were available before the draw, at least
+\[
+ \frac{s-1}{20^2}\ge\frac{s}{800}\ge 2^{-10}s
+\]
+remain after both restrictions. Before draw \(r\le H\) at least
+\(2^{10(H-r+1)}\) objects remain by induction, so every draw and
+comparison can be made.
+
+Since \(128(128t^4)^4=2^{35}t^{16}=2^{707}<H\),
+Lemma~\ref{lem:depth} gives a first parent \(e\) with at least
+\(128t^4\) outputs. In its second stream a parent \(d\) has at least
+\(t\) outputs. Use the first \(t\) of these. The parent \(e\) cannot
+be its own child, and \(d\) is distinct from all its children.
+
+Fix an output \(i\) of \(d\). Its second comparison occurred at a
+time \(r\) when \(e\) output some child to this second stream.
+The next output of \(d\) must have entered the second stream after
+\(r\), by its output rule, and the same holds for every later output.
+Each such entry is an output of \(e\) after \(r\). Its raw arrival
+was strictly after the preceding output of \(e\), which was at time
+\(r\) or later. Thus every later selected object was undrawn at the
+second comparison for \(i\), and also at its first comparison, which
+was no later. Since the pool only shrinks between draws, the two
+comparisons against \(e\) and \(d\) give \eqref{eq:ratios}.
+\end{proof}
+
+\section{Eleven separated positions}\label{sec:intervals}
+
+\subsection{Extending the comparisons from points to tetrahedra}
+
+Reserve the last selected object \(R\). For the remaining positions
+and all \(x\) in their tetrahedra put
+\begin{equation}\label{eq:S}
+ S(x,j)=\frac{f_j(x)}{f_d(x) f_j(z_e)},\qquad
+ a(x)=S(x,R),\qquad b_i=S(z_R,i).
+\end{equation}
+Here \(S\) is also defined when the row is \(z_R\) or the column is
+\(R\). Its denominators are positive. Every finite evaluation matrix
+of \(S\) has rank at most four. Before the row and column scalings
+it is the product of a matrix with rows \((1,x)\) and a matrix of
+affine coefficient columns. This observation holds for arbitrary
+further objects outside the anchors as well.
+
+Taking \(k=R\) in \eqref{eq:ratios} yields, for \(i<j\),
+\[
+ K^{-1}a(z_i)\le S(z_i,j)\le K a(z_i),\qquad
+ K^{-1}b_i\le S(z_j,i)\le K b_i .
+\]
+
+\begin{lemma}\label{lem:whole}
+There is a sublist of size at least \((t-1)/25\) on which, for every
+\(i<j\),
+\begin{align}
+ a(x)/K &\le S(x,j)\le K a(x) &&(x\in T_i),\label{eq:above}\\
+ b_i/K &\le S(y,i)\le K b_i   &&(y\in T_j).\label{eq:below}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For fixed \(j\), clear the positive denominators in each of the two
+inequalities in \eqref{eq:above}. Each becomes an affine inequality
+in \(x\), since the common row denominator cancels. If it holds at
+\(z_i\) and fails somewhere in \(T_i\), the segment from \(z_i\)
+to that point meets the equality set. An identically zero boundary
+function or a nonzero constant allows no such failure. Otherwise
+the equality plane meets at most three tetrahedra. Charge at most
+six failing pairs to \(j\). For \eqref{eq:below}, fix \(i\) and
+multiply by \(f_d(y)f_i(z_e)\). The two boundaries again charge at
+most six pairs to \(i\).
+
+Make every failing pair an edge and assign it to a witnessing
+endpoint. On every sublist of \(s\) positions the induced graph
+has at most \(12s\) edges, hence a vertex of degree at most \(24\)
+when nonempty. Reverse deletion gives a \(25\)-coloring. The largest
+color class has the required size.
+\end{proof}
+
+For the rest of this section use the sublist of
+Lemma~\ref{lem:whole}. Define
+\begin{equation}\label{eq:scales}
+ \begin{gathered}
+ D=2^{28},\qquad
+ \ell_i=\min_{T_i}a,\qquad h_i=\max_{T_i}a,\qquad
+ A_i=a(z_i),\\
+ m_i=\min\{\ell_i,b_i\},\qquad M_i=\max\{h_i,b_i\},
+ \qquad I_i=[m_i,D M_i].
+ \end{gathered}
+\end{equation}
+All these scales are positive. By compactness and connectedness
+\(a(T_i)=[\ell_i,h_i]\). For \(w>0\) the level \(a(x)=w\) is
+given on the tetrahedra by
+\(f_R(x)-w f_R(z_e) f_d(x)=0\). This affine expression is nonzero
+at \(z_R\) since \(f_d(z_R)>0\). Its zero set is empty or a plane.
+Consequently every positive level lies in at most three of the
+intervals \([\ell_i,h_i]\).
+
+\subsection{Two ways in which rank bounds the scales}
+
+\begin{lemma}[Shifted minors]\label{lem:skew}
+Suppose \(119K^{10}<D\). No six positions can satisfy
+\begin{equation}\label{eq:skew}
+ A_j>D b_i\quad\text{for every }i<j
+\end{equation}
+among them. Nor can six satisfy \(b_j>D A_i\) for every \(i<j\).
+\end{lemma}
+
+\begin{proof}
+For the first assertion, take the six positions in order and divide
+row \(i\) of \((S(z_i,j))\) by \(A_i\). The diagonal is zero. Above
+it the entries are in \([1/K,K]\) by \eqref{eq:above}. Below it
+the entry in row \(j\), column \(i\), is at most \(K b_i/A_j<K/D\).
+In rows \(1,\ldots,5\) and columns \(2,\ldots,6\) the diagonal
+product is at least \(K^{-5}\). Every nonidentity permutation has
+some \(\pi(r)<r\), as the sum of all displacements is zero. That
+factor in the minor lies on or below the original diagonal, so the
+product has magnitude at most \(K^5/D\). All \(5!-1=119\) such
+products together have magnitude at most \(119K^5/D<K^{-5}\).
+The minor is nonsingular, contradicting rank at most four.
+
+For the second assertion divide column \(j\) by \(b_j\). Below the
+diagonal the entries now lie in \([1/K,K]\) by \eqref{eq:below},
+and above it they are at most \(K A_i/b_j<K/D\). Transpose and
+use the same minor. In \eqref{eq:constants}--\eqref{eq:scales} the
+hypothesis holds since \(119\cdot 2^{20}<2^{28}\).
+\end{proof}
+
+\begin{lemma}[Volume packing]\label{lem:packing}
+For \(K\le4\) and \(u>0\), at most \(65^4\) positions have
+\[
+ u\le \max\{A_i,b_i\}\le 2u .
+\]
+\end{lemma}
+
+\begin{proof}
+Restrict \((S(z_i,j))\) to these positions in both coordinates.
+Its row vectors \(r_i\) belong to a subspace of dimension
+\(s\le4\) equipped with the restricted supremum norm. Each has
+norm at most \(8u\) by \eqref{eq:above}--\eqref{eq:below} and the
+zero diagonal. For \(i<j\) the two entries \(S(z_i,j),S(z_j,i)\)
+are at least \(A_i/4,b_i/4\), respectively. One is at least
+\(u/4\). Comparing with the zero in the same column of the other
+row gives \(\|r_i-r_j\|_\infty\ge u/4\).
+
+For at most one position the claim is immediate. Otherwise \(s>0\).
+The open balls of radius \(u/8\) about the rows in their span are
+disjoint and lie in the ball of radius \(8u+u/8\) about zero.
+Use Lebesgue measure in any linear coordinates of the span. The unit
+ball has finite positive measure and dilation by \(c>0\) multiplies
+it by \(c^s\). Division by the volume of one small ball bounds their
+number by
+\[
+ \left(\frac{8u+u/8}{u/8}\right)^s=65^s\le65^4 .
+\]
+\end{proof}
+
+\subsection{Interval multiplicity and a decreasing sublist}
+
+\begin{lemma}\label{lem:multi}
+At any \(w>0\), the number of intervals \(I_i\) containing \(w\) is
+at most
+\begin{equation}\label{eq:multicount}
+ 19+\#\{i:w/D\le\max\{A_i,b_i\}\le Dw\}.
+\end{equation}
+In particular, for \(D=2^{28}\) the multiplicity is strictly less
+than \(2^{30}\).
+\end{lemma}
+
+\begin{proof}
+Among the intervals covering \(w\), remove those for which
+\([\ell_i,h_i]\) contains any of \(w/D,w,Dw\). This removes at most
+nine by the level-set observation. For the others, \(m_i\le w\) and
+\(M_i\ge w/D\). If \(M_i>Dw\), there are two possibilities.
+If \(h_i>Dw\), then \(\ell_i>Dw\) by avoidance of \(Dw\), and
+\(b_i\le w\) by the bound on \(m_i\). If \(b_i>Dw\), then
+\(\ell_i\le w\) and hence \(h_i<w\) by avoidance of \(w\).
+The first class satisfies \(A_j>D b_i\) for every earlier \(i\)
+and later \(j\) within it. The second satisfies \(b_j>D A_i\).
+Lemma~\ref{lem:skew} bounds each class by five.
+
+If \(M_i\le Dw\), then both \(A_i,b_i\le Dw\). Either \(b_i\ge w/D\)
+or \(h_i\ge w/D\), and in the latter case \(\ell_i>w/D\) by
+avoidance of \(w/D\). This proves \eqref{eq:multicount}.
+The range \([w/D,Dw]\) is covered by the \(56\) closed intervals
+\([2^r w/D,2^{r+1}w/D]\), \(0\le r<56\), because \(D^2=2^{56}\).
+Lemma~\ref{lem:packing} gives the explicit bound
+\[
+ 9+5+5+56\cdot65^4=999\,635\,019<2^{30}.
+ \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:eleven}
+If the multiplicity of the intervals is at most \(B\) and
+\(t-1>25\cdot55B\), then there are eleven positions in the
+extracted order satisfying
+\begin{equation}\label{eq:gap}
+ m_i>D M_j \qquad\text{for every earlier \(i\) and later \(j\).}
+\end{equation}
+These hypotheses hold with \(B=2^{30}\) and \(t=2^{42}\).
+\end{lemma}
+
+\begin{proof}
+Partially order the intervals by strict left-to-right separation,
+\(I\prec J\) if \(\max I<\min J\). In an antichain the intervals
+meet pairwise, hence all contain the largest left endpoint. Thus
+the width is at most \(B\). The chain decomposition of Dilworth
+\cite{Dil} in this instance has a direct proof. Process intervals
+by increasing left endpoint, breaking ties arbitrarily. Assign each
+to a chain whose last right endpoint is strictly smaller than the
+new left endpoint, starting a chain only if necessary. When a chain
+is started, the previous last intervals all contain the new left
+endpoint, so the number of chains never exceeds \(B\). This argument
+also handles touching endpoints.
+
+By Lemma~\ref{lem:whole} one chain contains at least
+\((t-1)/(25B)>55\) intervals. Read these disjoint intervals in
+the extracted object order. Six increasing intervals would give
+\(A_j\ge m_j>D M_i\ge D b_i\) for every earlier \(i\) and later
+\(j\) among them, contrary to Lemma~\ref{lem:skew}. Label each
+interval by the length of the longest increasing subsequence ending
+there. Labels range from one to five. Two with the same label must
+be decreasing, since otherwise the earlier subsequence could be
+extended. Some label occurs at least eleven times, proving
+\eqref{eq:gap}. Finally \(2^{42}-1>25\cdot55\cdot2^{30}\).
+\end{proof}
+
+\section{From separated positions to two large lists}\label{sec:split}
+
+Use the first five positions of Lemma~\ref{lem:eleven} as the left
+positions, the sixth as the anchor \(W\), and the last five as the
+right positions. Let \(\theta=a(z_W)>0\). On a left position both
+\(a(x)\) throughout the tetrahedron and \(b_i\) exceed \(D\theta\),
+since \(m_i>D M_W\ge D\theta\). On a right position both are
+strictly less than \(\theta/D\), since \(D M_i<m_W\le\theta\).
+
+For a corner \(x\) of a source position and the function \(f_u\)
+of a \emph{different} target position, we have the following table.
+\begin{equation}\label{eq:table}
+\begin{array}{ccl}
+ \toprule
+ \text{Source}&\text{Target}&\text{Comparison}\\
+ \midrule
+ \text{left}&\text{left}&S(x,u)\le 4a(x)b_u/(D\theta)\\
+ \text{right}&\text{right}&S(x,u)\le 4\theta/D\\
+ \text{left}&\text{right}&S(x,u)\ge a(x)/4\\
+ \text{right}&\text{left}&S(x,u)\ge b_u/4\\
+ \bottomrule
+\end{array}
+\end{equation}
+Indeed, within a side an earlier source gives \(S(x,u)\le4a(x)\)
+by \eqref{eq:above}, while a later source gives \(S(x,u)\le4b_u\)
+by \eqref{eq:below}. On the left the other scale exceeds \(D\theta\)
+in either case, and on the right both scales are below \(\theta/D\).
+The two cross bounds follow from the lower halves of
+\eqref{eq:above} and \eqref{eq:below}. Only \(K\le4\) is used here.
+
+\subsection{Retaining positive fractions}\label{sub:condition}
+
+\begin{lemma}\label{lem:blowup}
+For every admissible list of length \(n\ge M_0\), four distinct
+anchors \(e,d,R,W\) can be fixed and ten pairwise disjoint sublists
+outside them chosen, each of size at least \(\eta_0 n\), where
+\[
+ \rho=M_0^{-14},\qquad \eta_0=2^{-2^{734}}.
+\]
+The comparisons in \eqref{eq:table} hold between different positions
+for every choice of one object from each sublist.
+\end{lemma}
+
+\begin{proof}
+First take a uniform \(M_0\)-subset of the \(n\) indices, and within
+it a uniform ordered tuple of fourteen distinct indices. Every such
+subset admits at least one successful ordered tuple by
+Lemmas~\ref{lem:order}--\ref{lem:eleven}, with the four anchors first
+and the ten positions next. The number of tuples per subset is
+\(\prod_{r=0}^{13}(M_0-r)\le M_0^{14}\). The resulting tuple is
+uniform among all ordered distinct tuples in the full list, by
+symmetry. Its success probability is at least \(\rho\). Averaging
+over the four ordered anchors fixes a choice for which the conditional
+probability of success on the remaining distinct tuple is at least
+\(\rho\).
+
+Now make ten independent uniform draws from the other \(n-4\)
+indices. Write \(E\) for distinctness and \(G\) for success of the
+table. Each of the \(\binom{10}{2}=45\) pairs collides with
+probability \(1/(n-4)\). Given \(E\) the tuple has exactly the preceding
+uniform law without replacement. Multiplying by the probability of
+distinctness gives
+\begin{equation}\label{eq:conditioning}
+ \Pr(E\cap G)=\Pr(E)\Pr(G\mid E)
+ \ge \left(1-\frac{45}{n-4}\right)\rho
+ \ge \frac{\rho}{2},
+\end{equation}
+where \(n-4\ge90\). This estimate remains useful even for the very
+small value of \(\rho\).
+
+Represent each object by \(17\) real coordinates, namely its four
+ordered corners in \(\R^3\), the four coefficients of its function
+and a distinct real index. The points \(z_i\) of the new objects
+are unnecessary because all evaluations in the table use corners or
+fixed anchors. On the lists the denominators in \eqref{eq:S} are
+positive by admissibility. Clearing them gives, in table order,
+\begin{align*}
+ D\theta f_u(x) f_R(z_e)f_d(z_R)&\le 4 f_R(x) f_u(z_R),\\
+ D f_u(x)&\le 4\theta f_d(x) f_u(z_e),\\
+ 4 f_u(x) f_R(z_e)&\ge f_R(x) f_u(z_e),\\
+ 4 f_u(x) f_d(z_R)&\ge f_d(x) f_u(z_R).
+\end{align*}
+Each difference is affine separately in the coordinates of the
+source and target. In particular \(f_u(x)\) uses the corner of
+one variable and coefficients of the other. Take all four corners
+for each of \(10\cdot9\) ordered pairs and add the \(45\) index
+differences for distinctness. The sign condition uses at most
+\(90\cdot4+45\le512\) tests. Only the cleared polynomial tests need
+to be considered away from the given lists.
+
+Apply Lemma~\ref{lem:product} with \(p=10\), \(d=17\), \(k=2\)
+and \(\alpha=\rho/2\). Since \(2\cdot4\cdot10\cdot512\cdot18
+\le2^{20}\), we obtain
+\[
+ \delta\ge\rho/2^{20},\qquad L(17,\delta)\le(2^{34}/\rho)^{612}.
+\]
+Restrict each list to its selected open simplex. The index
+differences cannot vanish on the product, so a shared object in two
+lists is impossible. Each list has size at least
+\begin{equation}\label{eq:fraction}
+ \frac{(n-4)\rho}{80 L(17,\delta)}
+ \ge n\,\frac{\rho}{160}
+             \left(\frac{\rho}{2^{34}}\right)^{612}
+ \ge n\,2^{-2^{734}} .
+\end{equation}
+Indeed \(n-4\ge n/2\), \(\log_2(1/\rho)=140H\), and the binary
+logarithm of the reciprocal fraction is at most
+\[
+ 613\cdot140H+34\cdot612+8
+ =85\,820\cdot 2^{716}+20\,816<2^{734}.
+\]
+All the comparisons hold for actual objects in the resulting product.
+\end{proof}
+
+\subsection{Recovering the comparisons within a position}
+
+The signs selected above only compare different positions. Using
+the same variable for both occurrences of an object would destroy
+separate affinity. Having five positions on each side allows us to
+recover the missing comparisons by a rank argument.
+
+\begin{lemma}\label{lem:dominance}
+Among the five left sublists there is one, \(A\), such that for
+every corner \(x\) of any of its objects and every \(u\in A\),
+\begin{equation}\label{eq:left}
+ S(x,u)\le \frac{16a(x)b_u}{D\theta}.
+\end{equation}
+Among the five right sublists there is one, \(B\), such that for
+every corner \(y\) of any of its objects and every \(v\in B\),
+\begin{equation}\label{eq:right}
+ S(y,v)\le \frac{16\theta}{D}.
+\end{equation}
+These lists satisfy \eqref{eq:join}.
+\end{lemma}
+
+\begin{proof}
+If every left sublist failed, choose a violating corner \(x_r\)
+and function \(f_{u_r}\) in each, \(1\le r\le5\). The corner
+and function may come from different objects of the same sublist.
+The matrix
+\[
+ L_{rs}=\frac{\theta S(x_r,u_s)}{a(x_r)b_{u_s}}
+\]
+has rank at most four by \eqref{eq:S} and positive row and column
+scaling. Its diagonal entries exceed \(16/D\), and all off-diagonal
+entries are positive and at most \(4/D\) by the first row of
+\eqref{eq:table}. If \(Lw=0\) with \(w\ne0\), take \(r\) maximizing
+\(\lvert w_r\rvert\). Then
+\[
+ \frac{16}{D}|w_r|<L_{rr}|w_r|
+ \le \sum_{s\ne r}|L_{rs}||w_s|
+ \le \frac{16}{D}|w_r|,
+\]
+a contradiction. For the right sublists, if all failed, choose
+\(y_r,v_r\) witnessing failure and use the matrix
+\(S(y_r,v_s)/\theta\). Its diagonal exceeds \(16/D\), and the
+second row of the table bounds each positive off-diagonal entry by
+\(4/D\), giving the same contradiction. Neither argument requires
+a sign for an unused own-corner evaluation.
+
+For \(x,y,u,v\) as in Lemma~\ref{lem:join}, assume the two internal
+values are positive. Equations~\eqref{eq:left} and \eqref{eq:right}
+and the last two rows of \eqref{eq:table} give
+\[
+ S(x,u)S(y,v)\le\frac{256}{D^2}a(x)b_u
+ \le\frac{a(x)b_u}{16}\le S(x,v)S(y,u),
+\]
+since \(D\ge64\). The two products have the same positive denominator
+\(f_d(x)f_d(y)f_u(z_e)f_v(z_e)\). Cancellation gives
+\eqref{eq:join}.
+\end{proof}
+
+\subsection{Recursion on the list}
+
+\begin{proof}[Proof of Theorem~\ref{th:price}]
+For \(1\le n<M_0\) one object suffices, since
+\(\beta\log_2 M_0=10\cdot2^{716-734}<1\), so \(n^\beta/2\le1\).
+Otherwise take \(A,B\) from Lemmas~\ref{lem:blowup}
+and \ref{lem:dominance}. They are disjoint, nonempty and strictly
+smaller than the original list. Apply induction to both and join
+the two priced sublists by Lemma~\ref{lem:join}. Their total size is
+at least
+\[
+ \frac{|A|^\beta+|B|^\beta}{2}\ge(\eta_0 n)^\beta
+ =\frac{n^\beta}{2},
+\]
+because \(\eta_0^\beta=2^{-2^{734}2^{-734}}=1/2\).
+
+For the partition, repeatedly extract such a sublist from the current
+list of length \(s\), removing \(h\ge s^\beta/2\) objects. Each
+step decreases the potential by
+\[
+ s^{1-\beta}-(s-h)^{1-\beta}
+ =\int_{s-h}^s (1-\beta)x^{-\beta}\,dx
+ \ge (1-\beta)h s^{-\beta}\ge \tfrac14 .
+\]
+The integral converges also when \(h=s\), and \(\beta\le1/2\).
+The initial potential is at most \(q^{1-\beta}\), proving the
+partition bound, including the empty list.
+\end{proof}
+
+\section{Factoring patches and deleting rows}\label{sec:deletion}
+
+For an ordered list \(X=(x_1,\ldots,x_N)\) in \(\R^3\) and a
+finite family of affine functions \(g_j\) nonnegative on \(X\), put
+\(E(X,g)=(g_j(x_i))_{i,j}\). No bound on the number of functions
+will enter the estimate.
+
+\begin{proposition}\label{prop:eval}
+If \(X\) is in general position and the price theorem holds with
+\(0<\beta\le1/2\) and \(12800\beta/128\le1\), then
+\[
+ \rk(E(X,g))\le 2500N^{1-\eps},\qquad \eps=\beta/128.
+\]
+\end{proposition}
+
+\begin{proof}
+For \(N\ge2^{12800}\) take the \(q\) patches of
+Lemma~\ref{lem:patches}, each with \(q\) chosen points. On the
+\(q^2\) sample rows replace the functions \(g_j\) by one facet slack
+per supporting triangle of the sample hull. Call this new matrix
+\(S_0\). Lemma~\ref{lem:slacks} gives a nonnegative matrix \(B_0\)
+such that the original sample matrix is \(S_0B_0\). This equality
+survives every restriction of these rows. By Lemma~\ref{lem:planar}
+there are at most \(2q^2-4\) new columns.
+
+\medskip
+\noindent\emph{Single-patch locality.}
+Each column is local to at most three patches. Thus there are at
+most \(6q^2\) pairs of a patch and a local column. At least \(q/2\)
+patches have at most \(12q\) local columns, since otherwise more than
+\(q/2\) patches would each contribute more than \(12q\).
+Lemma~\ref{lem:contact} on those patches leaves an independent family
+of at least \(q/12\) patches. Keep the \(h\) chosen rows of this
+family, so that
+\begin{equation}\label{eq:kept}
+ q^2/12\le h\le q^2\le N .
+\end{equation}
+Each column now has at most one local patch. At every nonlocal
+patch its slack is strictly positive throughout the tetrahedron,
+since it has no zero there and is nonnegative at sample points.
+
+\medskip
+\noindent\emph{One shared summand for each priced set.}
+Number the local columns at each kept patch separately, starting at
+one. For each number up to \(12q\), make a list containing one object
+for each patch having a column of that number. Use its tetrahedron
+\(T_i\), the slack \(f_i\) of that column and any zero \(z_i\) in
+the tetrahedron. The slack is nonzero and nonnegative on \(q\)
+affinely spanning sample points of the patch, so it is positive
+somewhere on the patch. All cross evaluations are strictly positive
+by single-patch locality. Each list is admissible, with length at
+most \(q\).
+
+Partition every list by Theorem~\ref{th:price}, giving a different
+label to every part across all lists. Fix a label \(L\) with prices
+\(\lambda_i\). Write \(c(i)\) for the column of object \(i\).
+Define two column vectors, indexed respectively by the kept points
+and the new columns, by
+\begin{align*}
+ u_L(x)&=
+ \begin{cases}
+ f_i(x)/\lambda_i&\text{if \(x\) is sampled in patch \(i\in L\)},\\
+ 0&\text{otherwise},
+ \end{cases}\\[3pt]
+ v_L(c)&=
+ \begin{cases}
+ \lambda_j&\text{if \(c=c(j)\) for \(j\in L\)},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\end{align*}
+These values are unambiguous because each label represents at most
+one column per patch, and each local column has only one kept patch.
+Both vectors are nonnegative on their index sets. In particular
+\(u_L\) is evaluated only at the actual sample points.
+
+\medskip
+\noindent\emph{The residual is affine on each patch.}
+Subtract all \(u_Lv_L^{\mathsf T}\) on the kept rows. A column local
+to a kept patch occurs in exactly one label. Thus each entry receives
+at most one nonzero contribution from the shared summands, with
+coefficient exactly one on its own patch. On that patch define its
+residual to be identically zero. On a different patch \(i\), the
+residual for the column of \(j\) is the full function \(f_j\) if its
+label misses that patch. If the label includes object \(i\), it is
+\[
+ r_{i,c(j)}(x)=f_j(x)-\frac{\lambda_j}{\lambda_i}f_i(x).
+\]
+The latter function is nonnegative at the four corners by
+\eqref{eq:prices}, and the former is strictly positive by nonlocality.
+A column local to no kept patch retains its full slack on each kept
+patch. This gives an affine residual \(r_{i,c}\) with nonnegative
+corner values for every patch and column. The absence of a second
+subtraction is essential to this conclusion.
+
+For a kept patch with corners \(p_{i,1},\ldots,p_{i,4}\), let
+\(\gamma_{i,\nu}(x)\) be the barycentric coordinate of a sampled
+point in that patch, extended by zero to the other kept patches.
+These are four nonnegative row factors. Their column factors have
+entries \(r_{i,c}(p_{i,\nu})\ge0\). On the patch,
+\[
+ \sum_{\nu=1}^4\gamma_{i,\nu}(x)r_{i,c}(p_{i,\nu})
+ = r_{i,c}(x),
+\]
+so these terms supply exactly the entire residual. Multiplying by
+\(B_0\) restores the original columns without increasing the count,
+since \(uv^{\mathsf T}B_0=u(B_0^{\mathsf T}v)^{\mathsf T}\).
+
+\medskip
+\noindent\emph{Cost and deletion.}
+There are at most \(12q\) lists of at most \(4q^{1-\beta}\) parts
+each, and at most \(4q\) barycentric terms. The number of summands
+for the \(h\) rows is bounded by
+\begin{align}
+ 12q\cdot4q^{1-\beta}+4q
+ &\le52q^{2-\beta}
+ \le624 h q^{-\beta}
+ \le1248 h N^{-\eps}.\label{eq:cost}
+\end{align}
+Here we used \(q\ge1\), \eqref{eq:kept},
+\(q\ge N^{1/128}/2\) and \(2^\beta\le2\).
+Delete just these \(h\) rows. All sample points in patches that were
+discarded stay in the problem, with the original functions. Factors
+from the two row sets combine by extending their row vectors by zero
+off the corresponding sets.
+
+We finish by induction on \(N\). The empty case needs no terms. If
+\(1\le N<2^{12800}\), one term per row suffices since
+\(N^\eps\le2^{12800\eps}\le2\). Otherwise the remaining \(N-h\)
+rows are in general position. As \(1-\eps\ge1/2\),
+\[
+ N^{1-\eps}-(N-h)^{1-\eps}
+ =\int_{N-h}^{N}(1-\eps)x^{-\eps}\,dx
+ \ge\tfrac12 h N^{-\eps}.
+\]
+Multiplication by \(2500\) pays for \eqref{eq:cost} because
+\(1250\ge1248\). Adding the inductive bound proves the proposition.
+\end{proof}
+
+\section{Real matrices and extensions}\label{sec:extensions}
+
+\subsection{Degeneracies and affine coordinates}
+
+\begin{lemma}\label{lem:closed}
+In fixed matrix dimensions, the nonnegative matrices of nonnegative
+rank at most \(k\) form a closed set.
+\end{lemma}
+
+\begin{proof}
+Empty dimensions and \(k=0\) are immediate. For a convergent sequence
+of matrices take \(k\) summands per matrix, padding with zeros.
+Normalize each nonzero term \(uv^{\mathsf T}\) by dividing \(u\)
+by its coordinate sum and transferring that sum to \(v\). In a zero
+term take \(u\) to be a fixed coordinate unit vector and \(v=0\).
+The normalized \(u\)'s lie in a compact simplex. Each \(v_j\) is the
+column sum of its term, hence bounded by the corresponding column sum
+of the matrix. Convergence bounds these sums uniformly. A common
+subsequence of all the factors therefore converges in a compact box.
+Nonnegativity persists, and continuity gives the desired sum for the
+limit.
+\end{proof}
+
+\begin{lemma}\label{lem:allpoints}
+The conclusion of Proposition~\ref{prop:eval} holds for every list
+\(X\) in \(\R^3\).
+\end{lemma}
+
+\begin{proof}
+For each positive integer \(r\) choose \(x_i^{(r)}\) within distance
+\(1/r\) of \(x_i\), avoiding successively the affine spans of all
+nonempty subsets of at most three previously chosen points. Each
+forbidden span is contained in a proper plane. Finitely many planes
+cannot cover a ball. For example a direction \((1,t,t^2)\) is
+parallel to none of them after excluding the finitely many roots
+of their nonzero normal polynomials. A line in that direction
+through the ball center meets each plane at most once. These choices
+ensure general position even when original rows coincide.
+
+For nonempty \(X\) replace \(g_j\) by
+\[
+ g_j^{(r)}=g_j+\max_i |g_j(x_i^{(r)})-g_j(x_i)|.
+\]
+The evaluations are nonnegative and tend entrywise to \(E(X,g)\).
+Proposition~\ref{prop:eval} bounds their nonnegative ranks by the
+fixed integer \(\lfloor2500N^{1-\eps}\rfloor\).
+Lemma~\ref{lem:closed} proves the result. The empty case is immediate.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:nn} for \(\eps=2^{-741}\)]
+Transposition swaps the two vectors in every term, so arrange that
+there are \(N=\min(m,n)\) rows. The zero matrix needs no summands.
+Remove zero rows and divide each remaining row by its positive
+coordinate sum. The linear span of the normalized rows has dimension
+at most four. The coordinate sum is nonzero on this span, so its
+level-one slice has affine dimension at most three. Choose affine
+coordinates identifying that slice with an affine subspace of
+\(\R^3\). Each original coordinate on the slice is an affine function
+in these coordinates, extending to \(\R^3\) by completing a basis
+of the direction space and specifying its linear part to be zero
+on the added basis vectors. Thus the normalized matrix is an
+evaluation matrix with at most \(N\) points. Theorem~\ref{th:price}
+and Lemma~\ref{lem:allpoints} apply because
+\(\eps=\beta/128=2^{-741}\) and \(12800\eps<1\).
+Undo the positive row scalings, insert zero rows in the row factors
+and transpose back if necessary. These operations add no terms.
+\end{proof}
+
+\subsection{From factors to a bounded extension}
+
+\begin{lemma}\label{lem:extension}
+In affine coordinates let \(P\) be a full-dimensional bounded
+polytope of positive dimension with facet description \(Ax\le b\)
+and vertices \(v_1,\ldots,v_V\). Its facet-by-vertex slack matrix
+\(S_P=(b-Av_j)_{j=1}^V\), with the indicated vectors as columns,
+satisfies
+\[
+ \rank S_P=\dim P+1,\qquad \xc(P)\le\rk(S_P).
+\]
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:slacks} gives the facet description from the hull,
+and the active-normal argument of Lemma~\ref{lem:cut} gives the
+convex hull of the vertices from a bounded inequality description.
+Indeed full active rank makes a point extreme, since the tight
+equations force both endpoints of any segment through it to coincide
+with it. Deficient rank allows a two-sided movement.
+
+The homogeneous vertex columns \((1,v_j)\) span the whole
+\((\dim P+1)\)-dimensional space. The matrix of affine forms
+\([b\mid -A]\) has trivial kernel. A nonzero kernel vector \((0,u)\)
+would give a line direction \(Au=0\). A vector \((t,u)\) with
+\(t\ne0\) would give a common zero \(x_0=u/t\) of all facet slacks.
+For any \(x\in P\) different from \(x_0\), the whole ray
+\(x_0+s(x-x_0)\), \(s\ge0\), would then be feasible. Both contradict
+boundedness. The product giving \(S_P\) thus has the asserted rank.
+
+Write \(S_P=UW\) with nonnegative factors, omitting zero columns of
+\(U\) and the corresponding rows of \(W\). If \(U\) has \(k\)
+columns, set
+\[
+ Q=\{(x,z): b-Ax=Uz,\ z\in\R^k,\ z\ge0\}.
+\]
+Every feasible \(x\) belongs to \(P\). The vertex \(v_j\) lifts with
+\(z=W_{\cdot j}\), so convexity gives projection onto \(P\).
+For each \(\nu\) choose \(i\) with \(U_{i\nu}>0\). Then
+\(0\le z_\nu\le (b-Ax)_i/U_{i\nu}\), uniformly bounded on \(P\).
+Thus \(Q\) is bounded. In its affine hull only the \(k\) coordinate
+inequalities can define facets. At a relative interior point of a
+facet at least one inequality not identically tight must be tight,
+and its proper face then contains and hence equals that facet.
+This proves the inequality.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:xc} for \(\eps=2^{-741}\)]
+Choose coordinates in the affine hull of \(P\). By
+Lemma~\ref{lem:extension} the slack matrix has rank four and size
+\(F(P)\times V(P)\). Apply \eqref{eq:nn} and then the extension
+inequality. Appendix~\ref{sec:fine} completes the proof of
+Theorem~\ref{th:main} for the second value of \(\eps\).
+\end{proof}
+
+\section{Rational perturbations with large extension complexity}
+\label{sec:lower}
+
+A parameter count for an extension can force an algebraic relation
+among vertex coordinates. Rational coordinates already satisfy many
+such relations, so a dimension count alone does not select a rational
+example. We bound the coefficients of one forced relation uniformly
+over the possible tight sets. A sufficiently large radix then
+prevents that relation. We first describe the unperturbed hull to
+show how much can change while the incidences stay fixed.
+
+\subsection{The integer moment curve}
+
+Let \(p_j=(j,j^2,j^3)\) for \(1\le j\le n\), \(n\ge4\), and
+\(C_n=\conv\{p_1,\ldots,p_n\}\). Define
+\[
+ F(i,j)=(j-i)(j-i-1),\qquad 0\le i\le n,\quad 1\le j\le n.
+\]
+All these entries are nonnegative. A reflection identity of the
+type used for distance matrices by Hrube\v{s} \cite{Hru} gives a
+short factorization.
+
+\begin{proposition}\label{prop:moment}
+The hull \(C_n\) has \(n\) vertices, \(2n-4\) triangular facets and
+\[
+ \log_2 n\le \xc(C_n)\le 4\lceil\log_2 n\rceil .
+\]
+\end{proposition}
+
+\begin{proof}
+For any distinct four parameters the homogeneous determinant is a
+Vandermonde determinant, equal up to sign to the product of their
+pairwise differences. Thus the hull is three-dimensional and all
+facets are triangles. Each point is exposed by the affine form
+\(y-2jx+j^2\), which evaluates to \((k-j)^2\) at \(p_k\).
+
+A facet slack restricted to the moment curve is a nonzero polynomial
+of degree at most three with three distinct roots \(a<b<c\) in the
+sample. It must be cubic. With positive leading coefficient it is
+negative below \(a\) and between \(b\) and \(c\), so \(a=1\) and
+\(c=b+1\). With negative leading coefficient it is negative above
+\(c\) and between \(a\) and \(b\), so \(c=n\) and \(b=a+1\).
+Conversely these signs give valid supporting forms, because every
+cubic in the parameter is the restriction of an affine form on
+\(\R^3\) and the three zeros are affinely independent. After positive
+scaling the slack rows are therefore
+\begin{align*}
+ (j-1)F(i,j)&\qquad (2\le i\le n-1),\\
+ (n-j)F(i,j)&\qquad (1\le i\le n-2).
+\end{align*}
+There are \(2n-4\) distinct facets.
+
+To factor \(F\), first let \(n\) be even. Put
+\[
+ x=i-n/2,\qquad y=j-(n+1)/2,\qquad
+ i'=n/2-|x|,\qquad j'=(n+1)/2-|y|.
+\]
+Then \(0\le i'\le n/2\), \(1\le j'\le n/2\), both integral, and
+\(F(i,j)=(x-y)^2-1/4\). Replacing \(x,y\) by \(-|x|,-|y|\)
+gives \(F(i',j')\). Writing \(w_+=\max\{w,0\}\), subtraction gives
+\[
+ F(i,j)=F(i',j')+4x_+(-y)_++4(-x)_+y_+ .
+\]
+Indeed the difference of the squares is \(2(|xy|-xy)\).
+The first term repeats rows and columns of the half-size array,
+and each added term is a nonnegative outer product. For \(n=1\)
+the array is zero. Iterating for powers of two and restricting
+the next power of two to the original indices gives at most
+\(2\lceil\log_2 n\rceil\) terms. Each family of slack rows uses a
+submatrix and nonnegative column scalings. Stacking their two
+factorizations with zero padding and using Lemma~\ref{lem:extension}
+gives the upper bound.
+
+For the lower bound, any polytope with \(k\) facets has at most
+\(2^k\) vertices, since a vertex has full active rank and is
+determined by its set of tight inequalities in the affine hull.
+Each output vertex is the image of some vertex upstairs. Indeed the
+extension is the hull of its vertices, and a convex combination
+projecting to an extreme point can give positive weight only to
+vertices projecting to that point. Hence \(n\le2^k\).
+\end{proof}
+
+\subsection{An explicit family}
+
+The symbols in the next display are local to this construction.
+The large sizes are chosen for a uniform arithmetic bound, with no
+claim of efficient coordinate encoding. For \(n\ge4\) set
+\begin{equation}\label{eq:radix}
+ \begin{aligned}
+ s&=3n,& E&=n^2+1,& L&=(n^3+1)((n+1)!)^n,\\
+ D&=(Es+1)^{s-1},& h&=D^s,&
+ B&=1000n^6+1+\bigl(hL^{sD}\bigr)^h .
+ \end{aligned}
+\end{equation}
+List the coordinates of \(p_1,p_2,\ldots,p_n\) in that order,
+starting at index zero. To coordinate \(r\), \(0\le r<s\), add
+\begin{equation}\label{eq:increment}
+ \xi_r=B^{-(D+1)^r}.
+\end{equation}
+Denote the resulting points by \(\widetilde p_j\) and their hull by
+\(P_n\).
+
+\begin{theorem}\label{th:lower}
+The rational polytope \(P_n\) has the same vertex--facet incidences
+as \(C_n\). Its facet-by-vertex slack matrix has ordinary rank four,
+and
+\[
+ \rk(S_{P_n})\ge\xc(P_n)\ge\sqrt{12n}-4 .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Preserving the signs.}
+Each original four-point determinant is a nonzero integer.
+Each coordinate changes by at most \(1/B\), and both old and new
+coordinates have magnitude at most \(n^3+1\). In each of the \(24\)
+permutation products the homogeneous entry is one. Replacing the
+other three factors one at a time gives a total determinant change
+at most
+\[
+ 72(n^3+1)^2/B\le288 n^6/B<1 .
+\]
+The signs stay fixed. For a triple, the condition that all other
+points lie on the same side of its plane is exactly a condition on
+these signs. Hence precisely the same triples are facets, and every
+point remains a vertex since it occurs in such a triple.
+
+\medskip
+\noindent\emph{Parameters of an alleged extension.}
+Suppose a polytope of dimension \(d\) with \(k<\sqrt{12n}-4\)
+facets maps affinely onto \(P_n\). Work in its affine hull. Then
+\(d\ge3\) and \(d\le k-1\). In fact if the normals fail to span,
+a common null vector gives a line. If they span and \(k\le d\),
+they form a basis, and the direction having scalar product \(-1\)
+with each outward normal gives an unbounded ray. Also
+\(\sqrt{12n}\le n+3\) by \((n-3)^2\ge0\), so \(k<n\).
+
+Use the affine slacks of \(d\) independent facet normals as
+coordinates. The linear part is nonsingular, and these inequalities
+now just say each coordinate is nonnegative. Allow \(d+1\) real
+parameters for each of the \(k-d\) remaining affine inequalities
+and each of the three output coordinates of the affine map. Writing
+\(p\) for the total number, we have
+\begin{equation}\label{eq:parameters}
+ p=(k-d+3)(d+1)\le (k+4)^2/4<3n=s .
+\end{equation}
+The middle inequality follows by squaring the difference of the two
+factors. This parametrization absorbs the coordinate change into the
+remaining inequalities and the map.
+
+\medskip
+\noindent\emph{Simultaneous rational functions.}
+For each \(\widetilde p_j\) choose a projecting vertex as in the
+proof of Proposition~\ref{prop:moment} and fix \(d\) independent
+tight equations there. Regard the \(p\) parameters as indeterminates.
+Let \(\Delta_j\) be the determinant of their \(d\)-by-\(d\)
+coefficient matrix and \(\Delta_{j,\nu}\) the determinant with
+column \(\nu\) replaced by the right hand side. At the actual
+parameters \(\Delta_j\ne0\). Cramer's rule gives coordinates
+\(\Delta_{j,\nu}/\Delta_j\) upstairs. For the output coordinate
+indexed by \(r\) in triple \(j\), write its projection as
+\(a_0+\sum_{\nu=1}^d a_\nu y_\nu\) and its original integer value
+as \(c_r\). Then, at those parameters,
+\begin{align*}
+ Q&=\prod_{i=1}^n\Delta_i\ne0,\\
+ N_r&=\left((a_0-c_r)\Delta_j+
+              \sum_{\nu=1}^d a_\nu\Delta_{j,\nu}\right)
+              \prod_{i\ne j}\Delta_i,\qquad
+ \xi_r=N_r/Q .
+\end{align*}
+
+For an integer polynomial let \(\|\,\cdot\,\|_1\) be the sum of the
+absolute values of its coefficients. It is subadditive and
+submultiplicative by the triangle inequality applied to each
+coefficient of a sum or convolution. Each matrix entry in a
+determinant is zero, a signed unit, or a signed parameter. The
+determinants have degree at most \(d\) and coefficient sum at most
+\(d!\) by permutation expansion. Therefore \(Q\) and every \(N_r\)
+are integer polynomials of degree at most \(nd+1\le E\), and their
+coefficient sums are at most
+\[
+ (d+1+n^3)(d!)^n\le(n^3+1)((n+1)!)^n=L .
+\]
+For the last bound, \(d<n\) gives \(d+1+n^3\le(n+1)(n^3+1)\)
+and \(((n+1)!/d!)^n\ge n+1\).
+
+\medskip
+\noindent\emph{A bounded integer relation.}
+For each \(\alpha\in\{0,\ldots,D\}^s\) let
+\(|\alpha|=\sum_{r=0}^{s-1}\alpha_r\) and form the polynomial
+\[
+ G_\alpha=Q^{sD-|\alpha|}\prod_{r=0}^{s-1}N_r^{\alpha_r}.
+\]
+There are \((D+1)^s\) of them. Each has degree at most \(EsD\) and
+coefficient sum at most \(L^{sD}\). Index coefficient rows by
+monomials in the \(p\le s-1\) parameters. Each individual degree is
+at most \(EsD\), so the number of rows needed is at most
+\[
+ (EsD+1)^{s-1}
+ \le \bigl((Es+1)D\bigr)^{s-1}
+ =D^s=h<(D+1)^s .
+\]
+Take a maximum nonsingular minor of order \(a\le h\) in this
+integer coefficient matrix and one additional column. If \(a=0\)
+one column already vanishes. Otherwise the selected columns span
+the column space. Express the additional column in their basis
+on the selected rows and clear the determinant. The expression
+holds on all rows since restriction to the selected rows is
+injective on this column space. This gives a nonzero integer
+relation \(\sum_\alpha c_\alpha G_\alpha=0\), with every coefficient,
+including that of the additional column, bounded by
+\[
+ |c_\alpha|\le a! L^{sDa}\le \bigl(hL^{sD}\bigr)^h<B .
+\]
+The same bound holds for the unit relation when \(a=0\).
+
+\medskip
+\noindent\emph{Excluding the relation.}
+Evaluate at the actual parameters and divide by \(Q^{sD}\).
+Using \eqref{eq:increment} yields
+\[
+ 0=\sum_\alpha c_\alpha \prod_r\xi_r^{\alpha_r}
+  =\sum_\alpha c_\alpha B^{-e(\alpha)},\qquad
+ e(\alpha)=\sum_{r=0}^{s-1}\alpha_r(D+1)^r.
+\]
+These exponents are distinct by uniqueness of base-\((D+1)\)
+digits. Choose the largest exponent having a nonzero coefficient,
+multiply by \(B\) to that power and reduce modulo \(B\). All terms
+but the chosen one vanish, forcing a nonzero integer of magnitude
+less than \(B\) to be divisible by \(B\). The contradiction is
+uniform in all choices of projecting vertices and tight sets, even
+though the particular relation may depend on those choices. This
+proves the lower bound for all real extensions. The remaining
+claims follow from Lemma~\ref{lem:extension}.
+\end{proof}
+
+\section{A logarithmic rectangle cover in rank four}
+\label{sec:support}
+
+The positive support of a matrix is the set of positions with
+strictly positive entry. A rectangle is a Cartesian product of
+a row set and a column set. Each nonnegative outer product has
+rectangular positive support. Accordingly, a lower bound on the
+number of all-positive rectangles needed to cover a support is a
+lower bound on nonnegative rank. The following theorem limits what
+can be proved in this way, even for a rectangular matrix with
+arbitrarily many columns.
+
+\begin{theorem}\label{th:support}
+For every real nonnegative \(m\times n\) matrix of ordinary rank at
+most four, with \(N=\min(m,n)\), the positive support is the union
+of at most
+\[
+ \left\lceil 256\log\bigl((3(N+3))^2+1\bigr)\right\rceil
+\]
+all-positive rectangles. In particular the cover size is
+\(O(\log(2+N))\).
+\end{theorem}
+
+\begin{proof}
+The zero matrix has the empty cover. Transpose if necessary, remove
+zero rows and normalize the other rows as in the proof of
+\eqref{eq:nn}. These operations preserve cover size, as a rectangle
+can be transposed back and zero rows can be omitted. The resulting
+matrix consists of evaluations at at most \(N\) points in a space
+of affine dimension at most three. Take their convex hull. If its
+dimension is smaller than three, add an apex outside its affine
+hull and extend each affine function from the old hull to the new
+affine span with value zero at the apex. This is possible by the
+one new independent direction. Nonnegativity persists on the
+pyramid by interpolation. Repeat up to dimension three. The
+resulting hull has \(v\le N+3\) vertices and at most \(2v-4\)
+facets by Lemma~\ref{lem:planar}.
+
+Write \(S\) for the vertex-by-facet slack matrix of this hull.
+Each original point is a convex combination of vertices and each
+extended affine function is a nonnegative combination of facet
+slacks by Lemma~\ref{lem:slacks}. Thus the normalized matrix is
+\(ASB\) with \(A,B\ge0\). A rectangle \(I\times J\) in the support
+of \(S\) expands to
+\[
+ \{r:\exists i\in I,\ A_{ri}>0\}
+ \ \times\
+ \{s:\exists j\in J,\ B_{js}>0\}.
+\]
+For any pair in this product some \(A_{ri}S_{ij}B_{js}\) is positive.
+Conversely a positive entry of \(ASB\) has such a positive term,
+and any rectangle covering its \((i,j)\) expands to cover the entry.
+It therefore suffices to cover the positive support of \(S\).
+
+Draw the bipartite incidence graph on the boundary of the hull,
+placing a node in the relative interior of each facet and joining
+it by segments to that facet's vertices. The segments in one
+polygon only meet at their common interior endpoint, and distinct
+facets have disjoint relative interiors. Radial projection as in
+Lemma~\ref{lem:contact} makes this graph planar. Its edges are
+precisely the zeros of \(S\).
+
+Every nonempty subgraph has a vertex of degree at most three. For
+a connected component with \(a\ge3\) nodes, \(b\) edges and \(f\)
+faces, Euler's equality \(a-b+f=2\) follows by deleting cycle edges,
+each deletion preserving connectivity and merging its two faces,
+until a tree with \(a-1\) edges and one face remains. Every face
+walk has length at least four. Odd lengths are excluded by
+bipartiteness, parallel edges by simplicity, and a length-two
+walk around a single bridge could be an entire face walk only
+in a component consisting of that edge alone. Bridges contribute
+both traversals. Hence \(4f\le2b\), so \(b\le2a-4\) and the average
+degree is less than four. Smaller components are immediate. Delete
+a low-degree node successively and orient each edge toward the
+later deleted endpoint. Every node has at most three outgoing
+neighbors.
+
+Assign an independent fair bit to every node. On each side retain
+the nodes with bit one whose outgoing neighbors all have bit zero.
+The retained sets form a rectangle containing no incidence, since
+an oriented edge cannot have both endpoints retained. For any
+nonincident pair the two required ones and the at most six required
+zeros are compatible. Thus each positive entry survives with
+probability at least \(2^{-8}\). With \(r\) independent trials the
+probability that some positive entry is missed is at most
+\[
+ (3v)^2(1-2^{-8})^r\le (3v)^2\exp(-r/256),
+\]
+since there are fewer than \((3v)^2\) pairs. The stated value of
+\(r\) makes this strictly less than one. A successful cover exists.
+For a deterministic choice, process the trial bits one at a time,
+always choosing an outcome that does not increase the conditional
+expected number of uncovered entries. Such an outcome exists by
+averaging the two conditional expectations. They are finite sums
+of probabilities of missing the prescribed bit conditions. The
+final integer count is less than one and hence zero.
+\end{proof}
+
+An index of a covering rectangle is a nondeterministic certificate
+of positivity. Its length is \(O(\log\log(3+N))\) bits. Such a
+certificate checks membership in the support and contains no
+prescription for reproducing the entry. Proposition~\ref{prop:moment}
+and Theorem~\ref{th:lower} give identical supports for which the
+numerical requirements differ by an unbounded factor.
+
+\section{Scope of the estimates}\label{sec:scope}
+
+\subsection{Two further limitations of lower-bound tests}
+
+For a quantitative variant of a fooling set, choose \(k\) positive
+entries in a nonnegative matrix of rank at most four. Form the
+\(k\times k\) array \(A\) of their rows versus their columns, allowing
+repeated indices, and scale the rows to give diagonal one. Write
+\(C_{ij}=A_{ij}A_{ji}\). If \(A_{ij}=\sum_{\nu=1}^4 u_{i\nu}v_{j\nu}\)
+is a real rank factorization, then
+\[
+ C_{ij}=\sum_{\nu,\mu=1}^4
+ (u_{i\nu}v_{i\mu})(v_{j\nu}u_{j\mu}).
+\]
+Thus \(C\) is symmetric of rank at most sixteen. If all off-diagonal
+products are at most \(\gamma\ge0\), Cauchy--Schwarz on the nonzero
+eigenvalues yields
+\[
+ k^2=(\tr C)^2\le16\sum_{i,j} C_{ij}^2
+ \le16\bigl(k+k(k-1)\gamma^2\bigr).
+\]
+For \(\gamma<1/4\) this gives
+\(k\le16(1-\gamma^2)/(1-16\gamma^2)\), by division for \(k>0\).
+In particular an ordinary fooling set, for which at least one
+cross entry vanishes for every pair, has size at most sixteen.
+
+There is also a uniform bound on mutual information after row and
+column scaling. Let \(P\) be any joint probability table obtained
+from the matrix by nonnegative row and column scalings and normalization.
+Remove zero marginals and call the remaining marginals \(r_i,c_j\).
+Put \(U_{ij}=P_{ij}/\sqrt{r_i c_j}\). For real vectors \(x,y\),
+\[
+ |x^{\mathsf T}Uy|=
+ \left|\mathbb E\left[\frac{x_I}{\sqrt{r_I}}\,
+                         \frac{y_J}{\sqrt{c_J}}\right]\right|
+ \le \|x\|_2\|y\|_2 ,
+\]
+where \((I,J)\) has law \(P\). The operator norm is at most one and
+the rank is at most four. The sum of squared singular values therefore
+gives \(\sum_{i,j}U_{ij}^2\le4\). Concavity of the logarithm gives
+\[
+ \sum_{P_{ij}>0} P_{ij}\log_2\frac{P_{ij}}{r_i c_j}
+ \le \log_2\left(\sum_{i,j}\frac{P_{ij}^2}{r_i c_j}\right)\le2 .
+\]
+These arguments restrict the specified pairwise test and the mutual
+information of the scaled table. They place no such upper bound on
+the cost of a general protocol for reproducing the numerical entries.
+
+\subsection{The exponent and the dimension}
+
+For \(N\) vertices, Theorem~\ref{th:lower} forces an exponent at
+least \(1/2\) in any uniform power bound. The same obstruction holds
+for rank four with smaller dimension \(N\), since \(2N-4\ge N\).
+Our selection of patches takes \(q\) of order \(N^{1/128}\), and
+the priced partition saves a factor \(q^\beta\) in the cost per row.
+Even a partition using just one part per list would save only a
+factor of order \(q\) in this accounting. The argument leaves open
+a uniform \(O(\sqrt N)\) upper bound and the possibility of a
+super-square-root worst-case lower bound.
+
+There is a specific difficulty with extending the proof to dimension
+four. Take \(q\ge5\) points \((t,t^2,t^3,t^4)\) at successive
+integers. For any two distinct parameters \(u,v\), the polynomial
+\((t-u)^2(t-v)^2\) is an affine form in the four coordinates,
+nonnegative on the sample and zero just at that pair. Hence every
+pair is an edge and belongs to a common facet by
+Lemma~\ref{lem:slacks}. Moreover, two disjoint pairs of consecutive
+parameters \(i,i+1\) and \(j,j+1\), with \(i+1<j\), give a facet
+via \(F(i,t)F(j,t)\). The four zeros are affinely independent
+by the Vandermonde determinant, and their ordered list determines
+the two pairs. There are \((q-2)(q-3)/2\) such choices.
+
+Small closed four-dimensional simplices about these vertices can
+be chosen so that no hyperplane meets five, by continuity of the
+finitely many nonzero five-point determinants. Yet the contact
+graph for the hull of their centers is complete. One may even add
+arbitrarily many nearby sample points inside the hull and the
+respective simplices without changing that hull. Thus neither a
+linear facet count nor a bounded coloring follows from the
+separation property in dimension four. Taking further pyramids
+preserves the edges among the original vertices. Corresponding
+power savings for arbitrary polytopes in dimensions \(d\ge4\)
+and for arbitrary matrices at fixed ordinary rank at least five
+remain outside the argument.
+
+\appendix
+\section{A finer comparison and the larger saving}\label{sec:fine}
+
+The volume estimate uses only a factor-four comparison. By retaining
+a smaller fraction at each comparison we can make a symmetric matrix
+nearly triangular after taking row differences. This reduces the
+number of ordered positions required and, in spite of the smaller
+retention fraction, improves the exponent.
+
+\begin{proposition}\label{prop:fine}
+Theorem~\ref{th:price} holds with \(\beta=2^{-302}\), and hence
+\eqref{eq:xc} and \eqref{eq:nn} hold with \(\eps=2^{-309}\).
+\end{proposition}
+
+\begin{proof}
+For this proof take
+\begin{equation}\label{eq:fineconstants}
+ \begin{gathered}
+ t=40000,\qquad H=2^{280},\qquad M_0=2^{416H},\\
+ \tau=2^{-200},\qquad K=1+\tau,\qquad D=256 .
+ \end{gathered}
+\end{equation}
+In Lemma~\ref{lem:five}, in addition to the ordered pair, record
+the interval of length \(\tau\) containing the ratio of the two
+largest weighted values in \([1,4]\). Use half-open intervals from
+the left, including \(4\) in the final one. There are
+\(20\cdot3\cdot2^{200}<2^{206}\) choices in total. Within a single
+class with lower endpoint \(u\ge1\) the quotient of extreme ratios
+is at most \((u+\tau)/u\le K\). Removing the coefficient ratio or
+taking a reciprocal preserves this bound. Keep a largest class.
+
+The parent and output rules are unchanged. For \(s\ge2\) undrawn
+objects before a raw arrival, at least
+\((s-1)2^{-412}\ge s2^{-413}\) remain. Thus \(2^{416H}\) permits
+all \(H\) arrivals. Also \(128(128t^4)^4=2^{35}\cdot40000^{16}<2^{280}\),
+since \(40000=2^6\cdot 5^4\) and \(5^8=390625<3\cdot 2^{17}\) give
+\(5^{64}<3^8\cdot 2^{136}<2^{149}\).
+Lemma~\ref{lem:depth} in the two streams now gives
+\eqref{eq:ratios} with this \(t,K\). The timing proof of
+Lemma~\ref{lem:order} is unchanged. Lemma~\ref{lem:whole} retains
+at least \((t-1)/25\) positions. The shifted minors still work
+because \(K^{10}\le1+(2^{10}-1)\tau<2\) by binomial expansion and
+\(119\cdot2<256\).
+
+We show that for every \(w>0\) at most nine indices satisfy
+\begin{equation}\label{eq:fineband}
+ w/D\le\max\{A_i,b_i\}\le Dw .
+\end{equation}
+Suppose ten do, numbered in their extracted order. Write
+\(Z=(S(z_i,j))_{i,j=1}^{10}\), \(U=Z+Z^{\mathsf T}\) and
+\(c_i=A_i+b_i\). Then \(\rank U\le8\), \(U_{ii}=0\) and
+\(w/D\le c_i\le2Dw\). For \(i<j\),
+\[
+ |U_{ij}-c_i|\le\tau c_i ,
+\]
+by \eqref{eq:above} and \eqref{eq:below}, since both \(K-1\) and
+\(1-1/K\) are at most \(\tau\).
+
+Let \(U^0\) have zero diagonal and off-diagonal entries
+\(c_{\min(i,j)}\). For either matrix take the nine original row
+differences \(\text{row}_{i+1}-\text{row}_i\) for \(1\le i\le9\)
+and keep columns one through nine. Call the results \(W^0,W\)
+respectively for \(U^0,U\). In \(W^0\), entries in columns \(j<i\)
+vanish because both terms are \(c_j\), and the diagonal is
+\(c_1,\ldots,c_9\). Hence
+\(\det W^0=\prod_{i=1}^9c_i\ge(w/D)^9\). In contrast \(\rank W\le8\).
+
+Every difference entry changes by at most \(4\tau Dw\), and the
+entries of both difference matrices have magnitude at most \(4Dw\),
+since the original entries lie in \([0,4Dw]\). For each determinant
+product replace its nine factors in order, changing one at a time.
+The triangle inequality bounds the total change by
+\[
+ |\det W-\det W^0|
+ \le 9!\cdot9\cdot\tau(4Dw)^9 <(w/D)^9 .
+\]
+Indeed \(4D^2=2^{18}\) and \(9!\cdot9<2^{22}\), so
+\(9!\cdot9(4D^2)^9<2^{184}<2^{200}\). This contradicts singularity
+of \(W\) and proves the claim.
+
+Equation~\eqref{eq:multicount} now bounds the interval multiplicity
+by \(19+9=28\). Since \(39999>25\cdot55\cdot28\),
+Lemma~\ref{lem:eleven} again supplies eleven positions. The table
+and its lifting apply with \(K\le4\) and \(D\ge64\). For
+\(\rho=M_0^{-14}\), the first two bounds in \eqref{eq:fraction}
+give a retained fraction at least \(2^{-2^{302}}\), since
+\[
+ 613\cdot14\cdot416\cdot 2^{280}+34\cdot612+8<2^{302}.
+\]
+In detail \(613\cdot14\cdot416=3\,570\,112<2^{22}\) and the
+additive term is \(20\,816\). The base case of the price recursion
+uses \(416\cdot2^{280}<2^{302}\). With
+\(\eta_0=2^{-2^{302}}\) and \(\beta=2^{-302}\) we again have
+\(\eta_0^\beta=1/2\). Thus Lemma~\ref{lem:dominance}, the joining
+argument and the potential decrease give both assertions of the
+price theorem with this \(\beta\). Proposition~\ref{prop:eval}
+and Section~\ref{sec:extensions} now apply with
+\(\eps=\beta/128=2^{-309}\), since \(12800\eps<1\).
+\end{proof}
+
+\section*{Scope of the computations}
+
+The proofs above are analytic. The companion program uses exact
+integer and rational arithmetic on finite instances. Its exponent
+checks concern the parameters of Appendix~\ref{sec:fine}, including
+the minor estimates and the exponent arithmetic for the recursion.
+It compares integer exponents in place of constructing \(M_0\).
+It exercises both rules for the five probes. In the finite examples
+the coarse rule reaches the second stream and tests both ratios.
+The fine rule exercises first-stream comparisons only. A separate
+constructed configuration tests the eleven separated positions,
+the cleared inequalities of Section~\ref{sub:condition} and the
+joining inequalities.
+
+The geometric examples check corner determinants, contact edges,
+nonconstant prices, exact reconstruction of a sampled slack matrix
+and additional columns, and the cycle in Example~\ref{ex:cycle}.
+Further checks include folding, grid slacks, moment-curve facets,
+incidence orientations, and the size inequalities of
+Theorem~\ref{th:lower} for \(4\le n\le40\). Small illustrative
+perturbations test signs and radix arithmetic. The program does
+not construct the large coordinates in \eqref{eq:increment}, check
+the volume argument by enumeration, or certify the universal
+selection, recursion or lower-bound statements.
+
+\section*{Acknowledgments}
+
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{Dil}
+R.~P. Dilworth,
+\href{https://doi.org/10.2307/1969503}{A decomposition theorem for partially ordered sets},
+\emph{Annals of Mathematics} (2) \textbf{51} (1950), no.~1, 161--166.
+
+\bibitem{FMP}
+S.~Fiorini, S.~Massar, S.~Pokutta, H.~R. Tiwary and R.~de Wolf,
+\href{https://doi.org/10.1145/2716307}{Exponential lower bounds for polytopes in combinatorial optimization},
+\emph{Journal of the ACM} \textbf{62} (2015), no.~2, Article~17, 1--23.
+
+\bibitem{FRT}
+S.~Fiorini, T.~Rothvo\ss{} and H.~R. Tiwary,
+\href{https://doi.org/10.1007/s00454-012-9421-z}{Extended formulations for polygons},
+\emph{Discrete \& Computational Geometry} \textbf{48} (2012), no.~3, 658--668.
+
+\bibitem{Hru}
+P.~Hrube\v{s},
+On the nonnegative rank of distance matrices,
+\emph{Information Processing Letters} \textbf{112} (2012), no.~11, 457--461.
+
+\bibitem{Pad}
+A.~Padrol,
+Extension complexity of polytopes with few vertices or facets,
+\emph{SIAM Journal on Discrete Mathematics} \textbf{30} (2016), no.~4, 2162--2176.
+
+\bibitem{Roth}
+T.~Rothvo\ss{},
+\href{https://doi.org/10.1145/3127499}{The matching polytope has exponential extension complexity},
+\emph{Journal of the ACM} \textbf{64} (2017), no.~6, Article~41, 1--19.
+
+\bibitem{Shi14}
+Y.~Shitov,
+An upper bound for nonnegative rank,
+\emph{Journal of Combinatorial Theory, Series A} \textbf{122} (2014), 126--132.
+
+\bibitem{Shi17}
+Y.~Shitov,
+The complexity of positive semidefinite matrix factorization,
+\emph{SIAM Journal on Optimization} \textbf{27} (2017), no.~3, 1898--1909.
+
+\bibitem{ShiPoly}
+Y.~Shitov,
+\href{https://arxiv.org/abs/1412.0728}{Sublinear extensions of polygons},
+\emph{Proceedings of the London Mathematical Society} (2026).
+
+\bibitem{Yan}
+M.~Yannakakis,
+\href{https://doi.org/10.1016/0022-0000(91)90024-Y}{Expressing combinatorial optimization problems by linear programs},
+\emph{Journal of Computer and System Sciences} \textbf{43} (1991), no.~3, 441--466.
+
+\end{thebibliography}
+\end{document}
